@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """按公开的基础设施/预留吞吐 SKU 快照核算，不估算缺项。"""
 import argparse
-import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -36,6 +35,7 @@ def main():
     print(f"Region/purchase mode: {x['region']} / {x['purchase_mode']}")
     print(f"Completeness: {'Complete instance/capacity price' if x['total_price_complete'] else 'Incomplete; add other resources as noted in the catalog'}")
     print(f"Source: {x['source']}\nNote: See the catalog entry for scope details.")
+    print(f"Snapshot: {x.get('snapshot_date', d['snapshot_date'])}")
 
 if __name__ == "__main__":
     main()

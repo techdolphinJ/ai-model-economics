@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-07-27",
+  "snapshot_date": "2026-11-30",
   "stale_after_days": 90,
   "maintenance": "manual_official_source_review",
   "scope": "Published API account-access geography and service-deployment geography. These are distinct dimensions: a service region does not by itself establish account eligibility, and a country allowlist does not by itself establish data residency.",
   "status_definitions": {
     "sourced": "At least one record below is backed by an official provider or cloud documentation URL.",
-    "pending_official_source": "No availability claim is made. A provider record exists only to preserve coverage parity with the pricing catalog until an official source is reviewed."
+    "pending_official_source": "The official sources reviewed did not establish an account-access or deployment-geography claim for the catalog route, or the relevant content could not be verified."
   },
   "providers": [
     {
@@ -17,17 +17,50 @@
         {
           "claim_type": "service_deployment_regions",
           "scope": "Model Studio API service deployment regions; not an account-eligibility list.",
-          "locations": ["China (Beijing)", "Singapore", "US (Virginia)", "China (Hong Kong)", "Japan (Tokyo)", "Germany (Frankfurt)"],
+          "locations": [
+            "China (Beijing)",
+            "Singapore",
+            "US (Virginia)",
+            "China (Hong Kong)",
+            "Japan (Tokyo)",
+            "Germany (Frankfurt)"
+          ],
           "source": {
             "publisher": "Alibaba Cloud",
-            "title": "What is Alibaba Cloud Model Studio",
-            "url": "https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio",
-            "accessed_date": "2026-07-27"
+            "title": "Regions and service deployment scopes",
+            "url": "https://www.alibabacloud.com/help/en/model-studio/regions",
+            "accessed_date": "2026-11-30"
+          },
+          "statement": "The official region documentation lists workspace deployment scopes. Virginia offers Global and US, Frankfurt offers Global and EU, Tokyo offers Global and Japan, and Hong Kong offers Global and Hong Kong."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "routes": ["Direct API"],
+      "coverage_status": "sourced",
+      "records": [
+        {
+          "claim_type": "account_access_country_allowlist",
+          "scope": "Anthropic API and developer-platform account access.",
+          "statement": "The Supported Regions Policy applies to the API and limits access to the listed countries and regions, including their territories and dependencies.",
+          "country_checks": {
+            "CN": "not_supported",
+            "US": "supported",
+            "GB": "supported",
+            "DE": "supported",
+            "JP": "supported",
+            "SG": "supported"
+          },
+          "source": {
+            "publisher": "Anthropic",
+            "title": "Supported Regions Policy",
+            "url": "https://www.anthropic.com/legal/supported-regions",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
     },
-    {"vendor": "Anthropic", "routes": ["Direct API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
     {
       "vendor": "AWS",
       "routes": ["Bedrock (US East/West)", "Bedrock extended access"],
@@ -35,13 +68,76 @@
       "records": [
         {
           "claim_type": "service_deployment_regions",
-          "scope": "Amazon Bedrock inference endpoint availability; model availability varies by endpoint and model.",
-          "location_groups": ["United States", "Canada", "Europe", "Asia Pacific", "Middle East", "Africa", "South America", "AWS GovCloud (US)"],
+          "scope": "Amazon Bedrock bedrock-runtime inference endpoint availability. Model support varies by endpoint and region.",
+          "locations": [
+            "us-east-1",
+            "us-east-2",
+            "us-west-1",
+            "us-west-2",
+            "ca-central-1",
+            "ca-west-1",
+            "mx-central-1",
+            "eu-central-1",
+            "eu-central-2",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-south-2",
+            "eu-west-1",
+            "eu-west-2",
+            "eu-west-3",
+            "ap-east-2",
+            "ap-northeast-1",
+            "ap-northeast-2",
+            "ap-northeast-3",
+            "ap-south-1",
+            "ap-south-2",
+            "ap-southeast-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "ap-southeast-4",
+            "ap-southeast-5",
+            "ap-southeast-6",
+            "ap-southeast-7",
+            "il-central-1",
+            "me-central-1",
+            "me-south-1",
+            "af-south-1",
+            "sa-east-1",
+            "us-gov-east-1",
+            "us-gov-west-1"
+          ],
           "source": {
             "publisher": "AWS",
             "title": "Regional availability by endpoints - Amazon Bedrock",
             "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints-region-availability.html",
-            "accessed_date": "2026-07-27"
+            "accessed_date": "2026-11-30"
+          }
+        },
+        {
+          "claim_type": "service_deployment_regions",
+          "scope": "Amazon Bedrock bedrock-mantle inference endpoint availability. Model support varies by endpoint and region.",
+          "locations": [
+            "us-east-1",
+            "us-east-2",
+            "us-west-2",
+            "eu-central-1",
+            "eu-north-1",
+            "eu-south-1",
+            "eu-west-1",
+            "eu-west-2",
+            "ap-northeast-1",
+            "ap-south-1",
+            "ap-southeast-2",
+            "ap-southeast-3",
+            "sa-east-1",
+            "us-gov-east-1",
+            "us-gov-west-1"
+          ],
+          "source": {
+            "publisher": "AWS",
+            "title": "Regional availability by endpoints - Amazon Bedrock",
+            "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints-region-availability.html",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
@@ -54,18 +150,36 @@
         {
           "claim_type": "service_deployment_regions",
           "scope": "Qianfan custom-service compute-unit and deployment configuration; this does not establish a general account-country allowlist or availability for every hosted model.",
-          "locations": ["China (Beijing)", "China (Baoding)", "China (Guangzhou)", "China (Suzhou)", "China (Nanjing)"],
+          "locations": [
+            "China (Beijing)",
+            "China (Baoding)",
+            "China (Guangzhou)",
+            "China (Suzhou)",
+            "China (Nanjing)"
+          ],
           "source": {
             "publisher": "Baidu AI Cloud",
-            "title": "Get custom service details - Qianfan AI Application Developer Center API Reference",
+            "title": "获取定制服务详情",
             "url": "https://cloud.baidu.com/doc/qianfan-api/s/zmm1xw37v",
-            "accessed_date": "2026-07-27"
+            "accessed_date": "2026-11-30"
           }
         }
       ]
     },
-    {"vendor": "Cohere", "routes": ["Direct API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
-    {"vendor": "DeepSeek", "routes": ["Direct API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
+    {
+      "vendor": "Cohere",
+      "routes": ["Direct API"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "The public documentation reviewed did not establish a country allowlist or deployment geography for the direct API.",
+      "records": []
+    },
+    {
+      "vendor": "DeepSeek",
+      "routes": ["Direct API"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "The public API documentation reviewed did not establish direct API account-country eligibility or inference geography.",
+      "records": []
+    },
     {
       "vendor": "Google",
       "routes": ["Gemini Developer API"],
@@ -75,12 +189,20 @@
           "claim_type": "account_access_country_allowlist",
           "scope": "Gemini API and Google AI Studio account access.",
           "statement": "The provider publishes the countries and territories where the Gemini API and Google AI Studio are available.",
-          "country_checks": {"CN": "not_supported", "US": "supported", "GB": "supported", "DE": "supported", "JP": "supported", "SG": "supported"},
+          "country_checks": {
+            "CN": "not_supported",
+            "US": "supported",
+            "GB": "supported",
+            "DE": "supported",
+            "JP": "supported",
+            "SG": "supported",
+            "SY": "supported"
+          },
           "source": {
             "publisher": "Google",
             "title": "Available regions for Google AI Studio and Gemini API",
-            "url": "https://ai.google.dev/gemini-api/docs/available-regions",
-            "accessed_date": "2026-07-27"
+            "url": "https://aistudio.google.com/docs/available-regions",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
@@ -92,18 +214,30 @@
       "records": [
         {
           "claim_type": "service_deployment_scope",
-          "scope": "Vertex AI Gemini API route represented in the pricing catalog; not an account-country eligibility statement.",
-          "locations": ["global"],
+          "scope": "Gemini API in Gemini Enterprise Agent Platform (the Vertex AI route in the pricing catalog). Endpoint and model availability depend on the location.",
+          "locations": [
+            "global",
+            "standard regional endpoints",
+            "United States multi-region",
+            "European Union multi-region"
+          ],
           "source": {
             "publisher": "Google Cloud",
-            "title": "Gemini API in Vertex AI quickstart",
-            "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/start/quickstart",
-            "accessed_date": "2026-07-27"
-          }
+            "title": "Deployments and endpoints",
+            "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations",
+            "accessed_date": "2026-11-30"
+          },
+          "statement": "The global endpoint offers cross-region routing without a processing-location guarantee. The documentation lists model-specific regional endpoints and US and EU multi-region endpoints for workloads with processing-location requirements."
         }
       ]
     },
-    {"vendor": "Groq", "routes": ["Cloud"], "coverage_status": "pending_official_source", "pending_reason": "No official general API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
+    {
+      "vendor": "Groq",
+      "routes": ["Cloud"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "GroqCloud documents US storage of retained customer data. The public docs reviewed did not establish API account-country eligibility or inference geography.",
+      "records": []
+    },
     {
       "vendor": "Microsoft",
       "routes": ["Azure AI Foundry Global"],
@@ -112,13 +246,13 @@
         {
           "claim_type": "service_deployment_regions",
           "scope": "Foundry Models sold by Azure. Availability is model- and deployment-type-specific; the official matrix separates Global, Data Zone, Standard/Regional, Provisioned, and Batch deployments.",
-          "location_groups": ["Americas", "Europe", "Asia Pacific", "Middle East & Africa"],
           "source": {
             "publisher": "Microsoft",
             "title": "Region availability for Foundry Models sold by Azure",
             "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
-            "accessed_date": "2026-07-27"
-          }
+            "accessed_date": "2026-11-30"
+          },
+          "statement": "The official model matrices identify the Azure regions for each deployment type. The Data Zone Standard section documents United States, European Union, and Asia Pacific processing zones for supported models."
         }
       ]
     },
@@ -130,12 +264,15 @@
         {
           "claim_type": "platform_partition",
           "scope": "MiniMax CLI configuration for API service purchased on the domestic or international platform; not a country allowlist.",
-          "locations": ["cn (domestic API service)", "global (international API service)"],
+          "locations": [
+            "cn (domestic API service)",
+            "global (international API service)"
+          ],
           "source": {
             "publisher": "MiniMax",
             "title": "MiniMax CLI",
-            "url": "https://platform.minimaxi.com/docs/token-plan/minimax-cli",
-            "accessed_date": "2026-07-27"
+            "url": "https://platform.minimax.cn/docs/m-plan/minimax-cli",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
@@ -147,13 +284,16 @@
       "records": [
         {
           "claim_type": "service_deployment_regions",
-          "scope": "Mistral regional inference endpoints. The global endpoint remains separate; model availability varies by region.",
-          "locations": ["EU/EFTA (available via api.eu.mistral.ai)", "United States (coming soon via api.us.mistral.ai)"],
+          "scope": "Mistral regional inference endpoints for eligible models and features. The global endpoint has no specific inference location.",
+          "locations": [
+            "EU/EFTA (api.eu.mistral.ai)",
+            "United States (api.us.mistral.ai)"
+          ],
           "source": {
             "publisher": "Mistral AI",
-            "title": "Regional Inference",
-            "url": "https://docs.mistral.ai/studio-api/regional-inference",
-            "accessed_date": "2026-07-27"
+            "title": "Regional inference",
+            "url": "https://docs.mistral.ai/inference/regional-inference",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
@@ -169,9 +309,9 @@
           "statement": "The official changelog records launch of an i18n version and support for overseas mobile-number registration and login.",
           "source": {
             "publisher": "Moonshot AI",
-            "title": "Kimi Open Platform: Feature release notes",
+            "title": "Kimi 开放平台：新功能发布记录",
             "url": "https://platform.kimi.com/blog/posts/changelog",
-            "accessed_date": "2026-07-27"
+            "accessed_date": "2026-11-30"
           }
         }
       ]
@@ -184,41 +324,80 @@
         {
           "claim_type": "account_access_country_allowlist",
           "scope": "OpenAI API account access.",
-          "statement": "The provider publishes supported countries and territories and states that locations absent from the list are unsupported.",
-          "country_checks": {"CN": "not_supported", "US": "supported", "GB": "supported", "DE": "supported", "JP": "supported", "SG": "supported"},
+          "statement": "The published OpenAI API list identifies supported countries and territories. The provider says access from outside the list may result in account suspension or blocking.",
+          "country_checks": {
+            "CN": "not_supported",
+            "US": "supported",
+            "GB": "supported",
+            "DE": "supported",
+            "JP": "supported",
+            "SG": "supported"
+          },
           "source": {
             "publisher": "OpenAI",
-            "title": "OpenAI API - Supported Countries and Territories",
-            "url": "https://help.openai.com/en/articles/5347006-openai-api-supported-countries-and-territories/",
-            "accessed_date": "2026-07-27"
+            "title": "Supported countries and territories",
+            "url": "https://developers.openai.com/api/docs/supported-countries",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
     },
-    {"vendor": "Perplexity", "routes": ["Sonar"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
-    {"vendor": "SenseTime", "routes": ["SenseNova API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
-    {"vendor": "StepFun", "routes": ["Direct API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
+    {
+      "vendor": "Perplexity",
+      "routes": ["Sonar"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "The public privacy and security documentation reviewed did not establish Sonar account-country eligibility or inference processing geography.",
+      "records": []
+    },
+    {
+      "vendor": "SenseTime",
+      "routes": ["SenseNova API"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "The public SenseCore console did not expose a verifiable account-country list or deployment geography for SenseNova API.",
+      "records": []
+    },
+    {
+      "vendor": "StepFun",
+      "routes": ["Direct API"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "The public platform docs reviewed did not establish direct API account-country eligibility or inference geography. The linked privacy page was inaccessible.",
+      "records": []
+    },
     {
       "vendor": "Tencent Cloud",
       "routes": ["TokenHub"],
+      "coverage_status": "pending_official_source",
+      "records": [],
+      "pending_reason": "The official TokenHub request-structure page returned a browser challenge. Its endpoint locations could not be reverified."
+    },
+    {
+      "vendor": "Together",
+      "routes": ["Serverless"],
       "coverage_status": "sourced",
       "records": [
         {
-          "claim_type": "api_access_endpoint_regions",
-          "scope": "TokenHub API network entry points. The provider explicitly states that an access endpoint does not by itself establish the actual service-deployment region or account eligibility.",
-          "locations": ["China (Guangzhou, Shanghai, Nanjing, Beijing, Chengdu, Chongqing, Hong Kong)", "Singapore", "Jakarta", "Bangkok", "Seoul", "Tokyo", "United States (Virginia, Silicon Valley)", "Brazil (Sao Paulo)", "Germany (Frankfurt)", "China financial zones (Shanghai, Shenzhen)"],
-          "statement": "The official request-structure documentation lists a nearest-region endpoint and region-specific TokenHub API endpoints for these locations.",
+          "claim_type": "service_deployment_scope",
+          "scope": "Together AI Serverless US endpoint for eligible models. The guarantee covers inference processing only.",
+          "locations": [
+            "United States (us-api.together.ai/v1)"
+          ],
+          "statement": "The global endpoint has no US processing guarantee. The US endpoint does not fall back outside the selected geography.",
           "source": {
-            "publisher": "Tencent Cloud",
-            "title": "Request structure - TokenHub Large Model Service Platform",
-            "url": "https://cloud.tencent.com/document/product/1823/132282",
-            "accessed_date": "2026-07-27"
+            "publisher": "Together AI",
+            "title": "Geo-specific inference",
+            "url": "https://docs.together.ai/docs/serverless/geo-specific-inference",
+            "accessed_date": "2026-11-30"
           }
         }
       ]
     },
-    {"vendor": "Together", "routes": ["Serverless"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
-    {"vendor": "Volcengine", "routes": ["Ark"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []},
+    {
+      "vendor": "Volcengine",
+      "routes": ["Ark"],
+      "coverage_status": "pending_official_source",
+      "pending_reason": "Ark pricing and model documentation did not establish a public account-country allowlist or an inference-location guarantee for this route.",
+      "records": []
+    },
     {
       "vendor": "Zhipu AI",
       "routes": ["BigModel China"],
@@ -227,17 +406,39 @@
         {
           "claim_type": "service_deployment_geography",
           "scope": "Z.AI API Services, a separately documented global offering of Zhipu AI; this does not establish geography for the catalog's BigModel China route.",
-          "locations": ["Singapore (general API customer-data processing location)"],
+          "locations": [
+            "Singapore (general API customer-data processing location)"
+          ],
           "statement": "The API Services data-processing addendum states that services are generally provided from Singapore and customer data is generally processed there.",
           "source": {
             "publisher": "Z.AI",
-            "title": "Privacy Policy and Data Processing Addendum for API Services",
+            "title": "Privacy Policy",
             "url": "https://docs.z.ai/legal-agreement/privacy-policy",
-            "accessed_date": "2026-07-27"
+            "accessed_date": "2026-11-30"
           }
         }
       ]
     },
-    {"vendor": "xAI", "routes": ["Direct API"], "coverage_status": "pending_official_source", "pending_reason": "No official API account-access or deployment-geography source has been reviewed for this snapshot.", "records": []}
+    {
+      "vendor": "xAI",
+      "routes": ["Direct API"],
+      "coverage_status": "sourced",
+      "records": [
+        {
+          "claim_type": "service_deployment_scope",
+          "scope": "The US endpoint covers API request handling, inference, moderation, and retained request data. Files, Collections, server-side tools, and network transit are outside that scope.",
+          "locations": [
+            "United States (us.api.x.ai/v1)"
+          ],
+          "statement": "The US endpoint serves grok-4.7 and grok-4.6 at a 10% token-price premium. The global endpoint does not guarantee processing location.",
+          "source": {
+            "publisher": "SpaceXSI (xAI API docs)",
+            "title": "Regional Endpoints",
+            "url": "https://docs.x.ai/developers/advanced-api-usage/regions",
+            "accessed_date": "2026-11-30"
+          }
+        }
+      ]
+    }
   ]
 }

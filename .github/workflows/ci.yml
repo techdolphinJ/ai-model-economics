@@ -1,0 +1,63 @@
+name: Catalog CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run calculators and catalog checks
+        run: |
+          python3 scripts/model_cost.py --list
+          python3 scripts/model_cost.py --model 'OpenAI/Direct API/gpt-5.6-terra' --input-tokens 1000000 --output-tokens 100000
+          python3 scripts/infrastructure_cost.py --list
+          python3 scripts/infrastructure_cost.py --sku 'p5.4xlarge' --units 1
+          python3 scripts/pricing_history.py --validate
+          python3 scripts/regional_availability.py --validate
+          python3 scripts/regional_availability.py --list
+          python3 scripts/video_cost.py --list
+          python3 scripts/video_cost.py --model seedance-2.0-mini --res 720p --duration 5 --count 200
+
+      - name: Check coverage audit snapshot dates
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import runpy
+          from datetime import date
+          from pathlib import Path
+
+          refs = Path('references')
+          audit = (refs / 'coverage-audit.md').read_text(encoding='utf-8')
+          ark = (refs / 'volcengine.md').read_text(encoding='utf-8')
+          ark_date = re.search(r'^snapshot_date: (\d{4}-\d{2}-\d{2})$', ark, re.MULTILINE)
+          if ark_date is None:
+              raise SystemExit('Missing Volcengine snapshot_date')
+
+          snapshots = {
+              name: date.fromisoformat(json.loads((refs / f'{name}.json').read_text(encoding='utf-8'))['snapshot_date'])
+              for name in ('regional_availability', 'infrastructure_prices')
+          }
+          snapshots['Volcengine reference'] = date.fromisoformat(ark_date[1])
+          snapshots['Video calculator'] = runpy.run_path('scripts/video_cost.py')['SNAPSHOT']
+          for name, snapshot in snapshots.items():
+              print(f'{name} snapshot {snapshot}')
+
+          dates = set(snapshots.values())
+          if any(d.year == 2026 and d.month == 7 for d in dates):
+              raise SystemExit('July 2026 auxiliary snapshots must be refreshed')
+          if len(dates) != 1 or next(iter(dates)).isoformat() not in audit:
+              raise SystemExit('Auxiliary snapshot dates must agree with each other and the coverage audit')
+          print('Coverage audit snapshot dates agree.')
+          PY
