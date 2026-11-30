@@ -1,5 +1,7 @@
 # 火山引擎方舟 · 模型定价速查
 
+**2026-11-30 复核。** 现行豆包 2.1 文本价格和调用 ID 见[文本价格目录](model_prices.json)。README 使用的 Seedance 2.0 mini 720p 无输入视频费率已对照官方示例。下文是 2026-07-20 的归档，其他多模态、配额与生命周期应按现行官方文档核对。[方舟定价](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh) · [方舟模型列表](https://docs.volcengine.com/docs/ark/model-list?lang=zh)
+
 ```yaml
 vendor: 火山引擎方舟
 snapshot_date: 2026-07-20

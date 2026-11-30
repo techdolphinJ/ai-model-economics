@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "snapshot_date": "2026-07-27",
+  "snapshot_date": "2026-11-30",
   "maintenance": "manual_official_source_review",
   "scope": "Officially documented public API price-change events. This is a historical event catalog, not a current-price source and not a market interpretation.",
   "rules": [
@@ -207,58 +207,297 @@
           "sku_id": "davinci",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-davinci", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.06}, "after": {"price": 0.02}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-davinci",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.06},
+              "after": {"price": 0.02},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "curie",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-curie", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.006}, "after": {"price": 0.002}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-curie",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.006},
+              "after": {"price": 0.002},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "babbage",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-babbage", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.0012}, "after": {"price": 0.0005}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-babbage",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.0012},
+              "after": {"price": 0.0005},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "ada",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-ada", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.0008}, "after": {"price": 0.0004}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-ada",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.0008},
+              "after": {"price": 0.0004},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "davinci-embeddings",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-davinci-embeddings", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.6}, "after": {"price": 0.2}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-davinci-embeddings",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.6},
+              "after": {"price": 0.2},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "curie-embeddings",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-curie-embeddings", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.06}, "after": {"price": 0.02}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-curie-embeddings",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.06},
+              "after": {"price": 0.02},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "babbage-embeddings",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-babbage-embeddings", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.012}, "after": {"price": 0.005}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-babbage-embeddings",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.012},
+              "after": {"price": 0.005},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
         },
         {
           "sku_id": "ada-embeddings",
           "currency": "USD",
           "unit": "per_1K_tokens",
-          "events": [{"event_id": "openai-2022-09-01-ada-embeddings", "effective_date": "2022-09-01", "event_status": "effective", "before": {"price": 0.008}, "after": {"price": 0.004}, "source": {"publisher": "OpenAI", "title": "The OpenAI API is now more affordable", "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432", "accessed_date": "2026-07-27", "evidence": "Official OpenAI Developer Community announcement table."}}]
+          "events": [
+            {
+              "event_id": "openai-2022-09-01-ada-embeddings",
+              "effective_date": "2022-09-01",
+              "event_status": "effective",
+              "before": {"price": 0.008},
+              "after": {"price": 0.004},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "The OpenAI API is now more affordable",
+                "url": "https://community.openai.com/t/the-openai-api-is-now-more-affordable/20432",
+                "accessed_date": "2026-07-27",
+                "evidence": "Official OpenAI Developer Community announcement table."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gpt-6.2-astra (short <=272K) / ultrafast",
+          "route": "Direct API",
+          "applies_to": ["OpenAI/Direct API/gpt-6.2-astra (short <=272K)"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "openai-direct-api-gpt-6-2-astra-short-272k-ultrafast-2027-03-01",
+              "effective_date": "2027-03-01",
+              "event_status": "scheduled",
+              "before": {"input": 24, "cached_input": 1.2, "output": 120, "cache_write": 30, "cache_write_30m": 30, "cache_write_12h": 60},
+              "after": {"input": 48, "cached_input": 2.4, "output": 240, "cache_write": 60, "cache_write_30m": 60, "cache_write_12h": 120},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "OpenAI API pricing",
+                "url": "https://developers.openai.com/api/docs/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Ultrafast promotional and list tables give exact short and long token rates. The list rates start March 1, 2027 Pacific time."
+              },
+              "timezone": "America/Los_Angeles"
+            }
+          ]
+        },
+        {
+          "sku_id": "gpt-6.2-astra (long >272K) / ultrafast",
+          "route": "Direct API",
+          "applies_to": ["OpenAI/Direct API/gpt-6.2-astra (long >272K)"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "openai-direct-api-gpt-6-2-astra-long-272k-ultrafast-2027-03-01",
+              "effective_date": "2027-03-01",
+              "event_status": "scheduled",
+              "before": {"input": 48, "cached_input": 2.4, "output": 180, "cache_write": 60, "cache_write_30m": 60, "cache_write_12h": 120},
+              "after": {"input": 96, "cached_input": 4.8, "output": 360, "cache_write": 120, "cache_write_30m": 120, "cache_write_12h": 240},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "OpenAI API pricing",
+                "url": "https://developers.openai.com/api/docs/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Ultrafast promotional and list tables give exact short and long token rates. The list rates start March 1, 2027 Pacific time."
+              },
+              "timezone": "America/Los_Angeles"
+            }
+          ]
+        },
+        {
+          "sku_id": "gpt-6.2-sol (short <=272K) / ultrafast",
+          "route": "Direct API",
+          "applies_to": ["OpenAI/Direct API/gpt-6.2-sol (short <=272K)"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "openai-direct-api-gpt-6-2-sol-short-272k-ultrafast-2027-03-01",
+              "effective_date": "2027-03-01",
+              "event_status": "scheduled",
+              "before": {"input": 6, "cached_input": 0.3, "output": 30, "cache_write": 7.5, "cache_write_30m": 7.5, "cache_write_12h": 15},
+              "after": {"input": 12, "cached_input": 0.6, "output": 60, "cache_write": 15, "cache_write_30m": 15, "cache_write_12h": 30},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "OpenAI API pricing",
+                "url": "https://developers.openai.com/api/docs/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Ultrafast promotional and list tables give exact short and long token rates. The list rates start March 1, 2027 Pacific time."
+              },
+              "timezone": "America/Los_Angeles"
+            }
+          ]
+        },
+        {
+          "sku_id": "gpt-6.2-sol (long >272K) / ultrafast",
+          "route": "Direct API",
+          "applies_to": ["OpenAI/Direct API/gpt-6.2-sol (long >272K)"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "openai-direct-api-gpt-6-2-sol-long-272k-ultrafast-2027-03-01",
+              "effective_date": "2027-03-01",
+              "event_status": "scheduled",
+              "before": {"input": 12, "cached_input": 0.6, "output": 45, "cache_write": 15, "cache_write_30m": 15, "cache_write_12h": 30},
+              "after": {"input": 24, "cached_input": 1.2, "output": 90, "cache_write": 30, "cache_write_30m": 30, "cache_write_12h": 60},
+              "source": {
+                "publisher": "OpenAI",
+                "title": "OpenAI API pricing",
+                "url": "https://developers.openai.com/api/docs/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Ultrafast promotional and list tables give exact short and long token rates. The list rates start March 1, 2027 Pacific time."
+              },
+              "timezone": "America/Los_Angeles"
+            }
+          ]
         }
       ]
     },
     {
       "vendor": "Anthropic",
       "routes": ["Direct API"],
-      "coverage_status": "pending_official_source",
-      "pending_reason": "Reviewed official Claude news, pricing documentation, and model announcements. Current and scheduled prices were found, but no reviewed historical event stated both exact before and after prices for the same direct-API SKU.",
-      "sku_histories": []
+      "coverage_status": "sourced",
+      "sku_histories": [
+        {
+          "sku_id": "claude-sonnet-5-5",
+          "route": "Direct API",
+          "applies_to": ["Anthropic/Direct API/claude-sonnet-5-5"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "anthropic-direct-api-claude-sonnet-5-5-2026-10-07",
+              "effective_date": "2026-10-07",
+              "event_status": "effective",
+              "before": {"cached_input": 0.2},
+              "after": {"cached_input": 0.1},
+              "source": {
+                "publisher": "Anthropic",
+                "title": "Claude Platform release notes",
+                "url": "https://platform.claude.com/docs/en/release-notes/overview#october-7-2026",
+                "accessed_date": "2026-11-30",
+                "evidence": "The October 7 release notes state the two exact prompt-cache read rates per million tokens."
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "vendor": "Google",
@@ -346,6 +585,522 @@
                 "accessed_date": "2026-07-27",
                 "evidence": "Official post and embedded before-and-after price table."
               }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-4-carbon",
+          "route": "Gemini Developer API",
+          "applies_to": ["Google/Gemini Developer API/gemini-4-carbon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-gemini-developer-api-gemini-4-carbon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "batch": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "flex": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "priority": {
+                  "input": 3.6,
+                  "cached_input": 0.18,
+                  "output": 18
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4,
+                  "cached_input": 0.2,
+                  "output": 20
+                },
+                "batch": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "flex": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "priority": {
+                  "input": 7.2,
+                  "cached_input": 0.36,
+                  "output": 36
+                }
+              },
+              "source": {
+                "publisher": "Google",
+                "title": "Gemini Developer API pricing",
+                "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Standard, Batch, Flex and Priority tabs list introductory and December 1 input, output and cached-input rates."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-4-argon",
+          "route": "Gemini Developer API",
+          "applies_to": ["Google/Gemini Developer API/gemini-4-argon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-gemini-developer-api-gemini-4-argon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "batch": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "flex": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "priority": {
+                  "input": 3.6,
+                  "cached_input": 0.18,
+                  "output": 18
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4,
+                  "cached_input": 0.2,
+                  "output": 20
+                },
+                "batch": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "flex": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "priority": {
+                  "input": 7.2,
+                  "cached_input": 0.36,
+                  "output": 36
+                }
+              },
+              "source": {
+                "publisher": "Google",
+                "title": "Gemini Developer API pricing",
+                "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+                "accessed_date": "2026-11-30",
+                "evidence": "The Standard, Batch, Flex and Priority tabs list introductory and December 1 input, output and cached-input rates."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-3.8-flash",
+          "route": "Gemini Developer API",
+          "applies_to": ["Google/Gemini Developer API/gemini-3.8-flash"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-gemini-developer-api-gemini-3-8-flash-2027-01-01",
+              "effective_date": "2027-01-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "batch": {
+                  "input": 0.375,
+                  "cached_input": 0.0375,
+                  "output": 1.875
+                },
+                "flex": {
+                  "input": 0.375,
+                  "cached_input": 0.0375,
+                  "output": 1.875
+                },
+                "priority": {
+                  "input": 1.35,
+                  "cached_input": 0.135,
+                  "output": 6.75
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 1.5,
+                  "cached_input": 0.15,
+                  "output": 7.5
+                },
+                "batch": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "flex": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "priority": {
+                  "input": 2.7,
+                  "cached_input": 0.27,
+                  "output": 13.5
+                }
+              },
+              "source": {
+                "publisher": "Google",
+                "title": "Gemini Developer API pricing",
+                "url": "https://aistudio.google.com/docs/pricing#gemini-3.8-flash",
+                "accessed_date": "2026-11-30",
+                "evidence": "All four pricing tabs give both sets of rates and say the list rates start January 1, 2027."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-3.6-flash",
+          "route": "Gemini Developer API",
+          "applies_to": ["Google/Gemini Developer API/gemini-3.6-flash"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-gemini-developer-api-gemini-3-6-flash-2027-01-01",
+              "effective_date": "2027-01-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "batch": {
+                  "input": 0.375,
+                  "cached_input": 0.0375,
+                  "output": 1.875
+                },
+                "flex": {
+                  "input": 0.375,
+                  "cached_input": 0.0375,
+                  "output": 1.875
+                },
+                "priority": {
+                  "input": 1.35,
+                  "cached_input": 0.135,
+                  "output": 6.75
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 1.5,
+                  "cached_input": 0.15,
+                  "output": 7.5
+                },
+                "batch": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "flex": {
+                  "input": 0.75,
+                  "cached_input": 0.075,
+                  "output": 3.75
+                },
+                "priority": {
+                  "input": 2.7,
+                  "cached_input": 0.27,
+                  "output": 13.5
+                }
+              },
+              "source": {
+                "publisher": "Google",
+                "title": "Gemini Developer API pricing",
+                "url": "https://aistudio.google.com/docs/pricing#gemini-3.6-flash",
+                "accessed_date": "2026-11-30",
+                "evidence": "All four pricing tabs give both sets of rates and say the list rates start January 1, 2027."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "Google Cloud",
+      "routes": ["Vertex AI Global", "Vertex AI Non-global"],
+      "coverage_status": "sourced",
+      "sku_histories": [
+        {
+          "sku_id": "gemini-4-carbon",
+          "route": "Vertex AI Global",
+          "applies_to": ["Google Cloud/Vertex AI Global/gemini-4-carbon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-cloud-vertex-ai-global-gemini-4-carbon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "batch": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "priority": {
+                  "input": 3.6,
+                  "cached_input": 0.18,
+                  "output": 18
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4,
+                  "cached_input": 0.2,
+                  "output": 20
+                },
+                "batch": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "priority": {
+                  "input": 7.2,
+                  "cached_input": 0.36,
+                  "output": 36
+                }
+              },
+              "source": {
+                "publisher": "Google Cloud",
+                "title": "Model Garden pricing",
+                "url": "https://cloud.google.com/model-garden/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The three throughput tables show November 30 net promotional rates and December 1 list rates for this deployment scope."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-4-carbon",
+          "route": "Vertex AI Non-global",
+          "applies_to": ["Google Cloud/Vertex AI Non-global/gemini-4-carbon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-cloud-vertex-ai-non-global-gemini-4-carbon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2.2,
+                  "cached_input": 0.11,
+                  "output": 11
+                },
+                "batch": {
+                  "input": 1.1,
+                  "cached_input": 0.055,
+                  "output": 5.5
+                },
+                "priority": {
+                  "input": 3.96,
+                  "cached_input": 0.198,
+                  "output": 19.8
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4.4,
+                  "cached_input": 0.22,
+                  "output": 22
+                },
+                "batch": {
+                  "input": 2.2,
+                  "cached_input": 0.11,
+                  "output": 11
+                },
+                "priority": {
+                  "input": 7.92,
+                  "cached_input": 0.396,
+                  "output": 39.6
+                }
+              },
+              "source": {
+                "publisher": "Google Cloud",
+                "title": "Model Garden pricing",
+                "url": "https://cloud.google.com/model-garden/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The three throughput tables show November 30 net promotional rates and December 1 list rates for this deployment scope."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-4-argon",
+          "route": "Vertex AI Global",
+          "applies_to": ["Google Cloud/Vertex AI Global/gemini-4-argon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-cloud-vertex-ai-global-gemini-4-argon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "batch": {
+                  "input": 1,
+                  "cached_input": 0.05,
+                  "output": 5
+                },
+                "priority": {
+                  "input": 3.6,
+                  "cached_input": 0.18,
+                  "output": 18
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4,
+                  "cached_input": 0.2,
+                  "output": 20
+                },
+                "batch": {
+                  "input": 2,
+                  "cached_input": 0.1,
+                  "output": 10
+                },
+                "priority": {
+                  "input": 7.2,
+                  "cached_input": 0.36,
+                  "output": 36
+                }
+              },
+              "source": {
+                "publisher": "Google Cloud",
+                "title": "Model Garden pricing",
+                "url": "https://cloud.google.com/model-garden/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The three throughput tables show November 30 net promotional rates and December 1 list rates for this deployment scope."
+              }
+            }
+          ]
+        },
+        {
+          "sku_id": "gemini-4-argon",
+          "route": "Vertex AI Non-global",
+          "applies_to": ["Google Cloud/Vertex AI Non-global/gemini-4-argon"],
+          "currency": "USD",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "google-cloud-vertex-ai-non-global-gemini-4-argon-2026-12-01",
+              "effective_date": "2026-12-01",
+              "event_status": "scheduled",
+              "before": {
+                "standard": {
+                  "input": 2.2,
+                  "cached_input": 0.11
+                },
+                "batch": {
+                  "input": 1.1,
+                  "cached_input": 0.055,
+                  "output": 5.5
+                },
+                "priority": {
+                  "input": 3.96,
+                  "cached_input": 0.198,
+                  "output": 19.8
+                }
+              },
+              "after": {
+                "standard": {
+                  "input": 4.4,
+                  "cached_input": 0.22
+                },
+                "batch": {
+                  "input": 2.2,
+                  "cached_input": 0.11,
+                  "output": 11
+                },
+                "priority": {
+                  "input": 7.92,
+                  "cached_input": 0.396,
+                  "output": 39.6
+                }
+              },
+              "source": {
+                "publisher": "Google Cloud",
+                "title": "Model Garden pricing",
+                "url": "https://cloud.google.com/model-garden/pricing",
+                "accessed_date": "2026-11-30",
+                "evidence": "The three throughput tables show November 30 net promotional rates and December 1 list rates for this deployment scope. The Standard output line is ambiguous and excluded."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "StepFun",
+      "routes": ["Direct API"],
+      "coverage_status": "sourced",
+      "sku_histories": [
+        {
+          "sku_id": "step-5-preview",
+          "route": "Direct API",
+          "applies_to": ["StepFun/Direct API/step-5-preview"],
+          "currency": "CNY",
+          "unit": "per_1M_tokens",
+          "events": [
+            {
+              "event_id": "stepfun-direct-api-step-5-preview-2026-10-14",
+              "effective_date": "2026-10-14",
+              "event_status": "effective",
+              "before": {"cached_input": 0.35},
+              "after": {"cached_input": 0.7},
+              "source": {
+                "publisher": "StepFun",
+                "title": "API 定价",
+                "url": "https://platform.stepfun.com/docs/zh/guides/pricing/details",
+                "accessed_date": "2026-11-30",
+                "evidence": "The official table notes the exact cached-input rate change at 00:30 Beijing time. Accounts that had already used the paid API keep their prior rate."
+              },
+              "timezone": "Asia/Shanghai"
             }
           ]
         }

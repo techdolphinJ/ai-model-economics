@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 CATALOG = Path(__file__).resolve().parent.parent / "references" / "pricing_history.json"
-EXPECTED_VENDORS = {
+BASELINE_VENDORS = {
     "Volcengine",
     "Moonshot AI",
     "Zhipu AI",
@@ -111,8 +111,8 @@ def validate(catalog):
     errors = []
     providers = catalog.get("providers", [])
     vendor_names = [provider.get("vendor") for provider in providers]
-    if set(vendor_names) != EXPECTED_VENDORS:
-        errors.append("Vendor set does not match the first-version priority scope.")
+    if not BASELINE_VENDORS.issubset(vendor_names):
+        errors.append("Vendor set is missing original priority providers.")
     if len(vendor_names) != len(set(vendor_names)):
         errors.append("Vendor names must be unique.")
 

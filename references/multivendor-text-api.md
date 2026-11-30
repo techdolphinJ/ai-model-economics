@@ -1,74 +1,41 @@
-# 多厂商文本 API · 成本快照
+# 多厂商文本 API · 官方来源索引
 
-```yaml
-snapshot_date: 2026-07-21
-stale_after_days: 90
-scope: 公开按量文本 API；价格单位为币种/百万token，除非另行说明
-machine_catalog: references/model_prices.json
-```
+文本快照访问日为 **2026-11-30（Asia/Taipei）**，有效期检查为 90 天。[文本价格目录](model_prices.json)记录完整 SKU 键、币种、路由、档位、生效日期、费率及来源。运行 `python3 scripts/model_cost.py --list` 查看当前目录。
 
-## 使用边界
+## 直连 API
 
-- `model_prices.json` 是 `scripts/model_cost.py` 的唯一机器可读来源；本页是审计索引。新增 SKU 以该 JSON 为准，避免人工表与 calculator 产生双真源。
-- 不换汇，不把直连 API、云托管路由、区域、吞吐档或企业协议放进同一价格比较。
-- `null` 表示官方静态公开页没有可核验的价格，而非免费或零成本。
-- 所有供应商配额会随账号、区域、用量层级变化；除明确写出的数字外，核算前要查看对应控制台。
+| 供应商 / 路由 | 本轮核验重点 | 官方来源 |
+|---|---|---|
+| OpenAI / Direct API | GPT-6 与 GPT-5.6。长短上下文、Fast、Ultrafast、正在退出的 Flex、两种缓存写入 TTL | [API pricing](https://developers.openai.com/api/docs/pricing) |
+| Anthropic / Direct API | Claude 5.5 与 Fable 5.2、Haiku 的提示长度档位、Sonnet 5 标准价 | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) · [Model IDs](https://platform.claude.com/docs/en/models/overview) |
+| Google / Gemini Developer API | Gemini 4 Argon / Carbon 调价、Neon / Hydrogen、Gemini 3 Flash 系列的介绍价 | [Developer API pricing](https://aistudio.google.com/docs/pricing) |
+| DeepSeek / Direct API | `deepseek-flash` 与 `deepseek-v4-pro`。独立峰谷档位与兼容调用名 | [API pricing](https://api-docs.deepseek.com/quick_start/pricing/) |
+| xAI / Direct API | Grok 4.7 / 4.6 / 4.5 / 4.3。按提示长度分档、Batch 与美国区域处理 | [API pricing](https://docs.x.ai/developers/pricing) · [Release notes](https://docs.x.ai/developers/release-notes) |
+| Cohere / Direct API | `command-a-03-2025`、`command-r-08-2024` | [Command A](https://docs.cohere.com/docs/command-a) · [Command R](https://docs.cohere.com/docs/command-r) |
+| Mistral / Direct API | Large 4 与 Small 4 的 ID、历史别名生命周期 | [Pricing](https://docs.mistral.ai/inference/pricing) · [Model catalog](https://docs.mistral.ai/models) |
+| Zhipu AI / BigModel China | GLM-5.3 系列、5.2 与 5.1 分档 | [计费文档](https://docs.bigmodel.cn/cn/guide/start/pricing) |
+| MiniMax / Direct API | MiniMax-M3.1-Flash、M3 分档及优先价 | [定价概览](https://platform.minimax.cn/docs/pricing/overview) |
+| Moonshot AI / Kimi API | K3.1 Pro、K3 的按量与 Batch、K2 系列生命周期 | [平台价格](https://platform.kimi.com/) · [计费与 Batch](https://platform.kimi.com/docs/pricing/chat) · [模型列表](https://platform.kimi.com/docs/models) |
+| StepFun / Direct API | Step 5 Preview、3.7 Flash、3.5 Flash。旧账户的缓存费条件 | [API 定价](https://platform.stepfun.com/docs/zh/guides/pricing/details) |
+| SenseTime / SenseNova API | V6.5-Pro 的当前静态费率待核验 | [模型调用计费](https://console.sensecore.cn/micro/help/docs/model-as-a-service/nova/pricing/) |
 
-## 国际直连 API（USD / MTok）
+## 托管模型和网关
 
-| 供应商 | 型号 | 输入 | 缓存读 | 输出 | 批量/其他 | 官方来源 |
-|---|---|---:|---:|---:|---|---|
-| OpenAI | gpt-5.6-sol | 5 | 0.5 | 30 | Batch/Flex 5折；Priority 2倍 | [pricing](https://developers.openai.com/api/docs/pricing) |
-| OpenAI | gpt-5.6-terra | 2.5 | 0.25 | 15 | 同上 | [pricing](https://developers.openai.com/api/docs/pricing) |
-| OpenAI | gpt-5.6-luna | 1 | 0.1 | 6 | 同上 | [pricing](https://developers.openai.com/api/docs/pricing) |
-| Anthropic | Claude Opus 4.8 | 5 | 0.5 | 25 | 5m/1h 缓存写 6.25/10；Batch 2.5/12.5 | [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
-| Anthropic | Claude Sonnet 4.6 | 3 | 0.3 | 15 | 缓存写 3.75/6；Batch 1.5/7.5 | [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
-| Anthropic | Claude Haiku 4.5 | 1 | 0.1 | 5 | 缓存写 1.25/2；Batch 0.5/2.5 | [pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
-| Google | Gemini 3.6 Flash | 1.5 | 0.15 | 7.5 | Batch/Flex 5折；Priority 1.8倍 | [pricing](https://ai.google.dev/gemini-api/docs/pricing) |
-| Google | Gemini 3.5 Flash-Lite | 0.3 | 0.03 | 2.5 | Batch/Flex 5折 | [pricing](https://ai.google.dev/gemini-api/docs/pricing) |
-| Google | Gemini 3.1 Pro Preview ≤200K | 2 | 0.2 | 12 | >200K 改 4/0.4/18 | [pricing](https://ai.google.dev/gemini-api/docs/pricing) |
-| Cohere | Command A | 2.5 | — | 10 | 生产 key 常规模型 500 RPM | [Command A](https://docs.cohere.com/docs/command-a) |
-| Cohere | Command R | 0.15 | — | 0.6 | 生产 key 常规模型 500 RPM | [Command R](https://docs.cohere.com/docs/command-r) |
+| 供应商 / 路由 | 本轮核验重点 | 官方来源 |
+|---|---|---|
+| AWS / Bedrock | DeepSeek V3.2 的美东/美西 Standard。OpenAI 促销与 Extended Access 范围 | [Bedrock pricing](https://aws.amazon.com/bedrock/pricing/) |
+| Microsoft / Azure AI Foundry Global | Global Standard GPT-6、GPT-5。GPT-4.1 生命周期 | [GPT-6 pricing](https://azure.microsoft.com/en-us/blog/gpt-6-astra-sol-and-luna-for-production-agents-in-microsoft-foundry/) · [Retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) |
+| Google Cloud / Vertex AI Global 与 Non-global | Gemini 4 的介绍期返还与后续目录价。部署地域及吞吐档位 | [Model Garden pricing](https://cloud.google.com/model-garden/pricing) |
+| Alibaba Cloud / Model Studio Global | 中国站人民币的 Global 部署价。Qwen4 Max、3.8 Max / Flash、3.5 Flash | [百炼模型价格](https://help.aliyun.com/zh/model-studio/model-pricing) |
+| Baidu / Qianfan | ERNIE 5.1 分档、5.5 Flash Preview 与 hosted DeepSeek 分时费率 | [模型服务计费](https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya) |
+| Tencent Cloud / TokenHub | Hy3 / Hy4，Hy4 折扣窗口及 hosted DeepSeek 规则 | [TokenHub 模型价格](https://cloud.tencent.com/document/product/1823/130055) |
+| Volcengine / Ark | 豆包 2.1 系列的文本在线与 Batch 报价 | [方舟模型定价](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh) · [模型列表](https://docs.volcengine.com/docs/ark/model-list?lang=zh) |
+| Groq / Cloud | GPT-OSS。两条 Llama 改为联系销售 | [Supported Models](https://console.groq.com/docs/models) |
+| Together / Serverless | 新目录中的 DeepSeek。旧 Llama 和 GPT-OSS 未列现价 | [Available models](https://docs.together.ai/docs/serverless/models) |
+| Perplexity / Orchestrator、Sonar | Orchestrator token 价及旧 Sonar 迁移状态 | [Orchestrator Models & Pricing](https://docs.perplexity.ai/docs/orchestrator/models) · [Sonar migration](https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview) |
 
-OpenAI 限流见 [rate limits](https://developers.openai.com/api/docs/guides/rate-limits)，Anthropic 见 [rate limits](https://platform.claude.com/docs/en/api/rate-limits)，Gemini 见 [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)。Preview 不可作为 6 个月以上架构的唯一基准。
+## 日期与计费档
 
-### 本轮补充的国际/网关路由
-
-- [xAI](https://docs.x.ai/developers/pricing)：Grok 4.5、Build 0.1、4.3，200K 以上请求须整次套用 long-context 价格；4.3 Batch 为 8 折。
-- [Mistral](https://mistral.ai/pricing/api/)：Large / Medium / Small / Devstral Medium；缓存读为输入 1 折、Batch 5 折。
-- [Groq](https://console.groq.com/docs/models)：Llama 3.1 8B、Llama 3.3 70B、GPT-OSS 120B/20B，且记录 Developer plan 的 RPM/TPM。
-- [Together](https://docs.together.ai/docs/serverless/models)：Llama 3.3、GPT-OSS 路由；无缓存价时不能假设缓存折扣。
-- [Perplexity](https://docs.perplexity.ai/docs/getting-started/pricing)：Sonar 另有每千请求搜索上下文费；用 `model_cost.py --requests` 才会计入。
-
-## 云托管路由（不可与直连价互换）
-
-| 云路由 | 型号 / 条件 | 输入 | 缓存读 | 输出 | 官方来源 |
-|---|---|---:|---:|---:|---|
-| AWS Bedrock US East/West | DeepSeek-V3.2 | 0.62 | — | 1.85 | [pricing](https://aws.amazon.com/bedrock/pricing/) |
-| AWS Bedrock extended access | Claude 3.5 Sonnet | 6 | 0.6 | 30 | [pricing](https://aws.amazon.com/bedrock/pricing/) |
-| Azure AI Foundry Global | GPT-4.1 | 2 | 0.5 | 8 | [Retail Prices API](https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&%24filter=serviceName%20eq%20%27Foundry%20Models%27%20and%20contains%28meterName%2C%20%27gpt%204.1%27%29) |
-| Azure AI Foundry Global | GPT-5 | 1.25 | — | 10 | [pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) |
-| Vertex AI Global | Gemini 3.5 Flash | 1.5 | 0.15 | 9 | [pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing) |
-
-Bedrock 的 Standard/Flex/Priority/Reserved、Azure 的部署型和区域、Vertex 的 Global/非 Global 都会改变成本或吞吐。GPT-4.1 官方 retirement 表列为 deprecated、退役日 2026-10-14，不能作长期基准。
-
-## 中国模型 API（CNY / MTok）
-
-| 厂商/路由 | 型号 / 条件 | 输入 | 缓存读 | 输出 | 官方来源 |
-|---|---|---:|---:|---:|---|
-| 阿里云百炼 Global | qwen3-max ≤32K | 2.5 | — | 10 | [pricing](https://help.aliyun.com/zh/model-studio/model-pricing) |
-| 阿里云百炼 Global | qwen3.5-flash ≤128K | 0.2 | — | 2 | [pricing](https://help.aliyun.com/zh/model-studio/model-pricing) |
-| 百度千帆 | ERNIE-5.1 ≤32K | 4 | — | 18 | [pricing](https://cloud.baidu.com/doc/qianfan-docs/s/Jm8r1826a) |
-| 百度千帆 | ERNIE-4.5-Turbo | 0.8 | 0.2 | 3.2 | [pricing](https://cloud.baidu.com/doc/qianfan-docs/s/Jm8r1826a) |
-| 腾讯 TokenHub | hy3 | 1 | 0.25 | 4 | [pricing](https://cloud.tencent.com/document/product/1823/130055) |
-| 智谱 BigModel | GLM-5.2 | 8 | 2 | 28 | [pricing](https://bigmodel.cn/pricing) |
-| 智谱 BigModel | GLM-5.1 <32K | 6 | 1.3 | 24 | [pricing](https://bigmodel.cn/pricing) |
-| MiniMax | M2.7 | 2.1 | 0.42 | 8.4 | [pricing](https://platform.minimaxi.com/docs/guides/pricing-paygo) |
-| Moonshot Kimi | kimi-k3 | 20 | 2 | 100 | [pricing](https://platform.kimi.com/docs/pricing/chat-k3) |
-| Moonshot Kimi | kimi-k2.7-code | 6.5 | 1.3 | 27 | [pricing](https://platform.kimi.com/docs/pricing/chat-k27-code) |
-| DeepSeek | deepseek-v4-flash | USD 0.14 | USD 0.0028 | USD 0.28 | [pricing](https://api-docs.deepseek.com/quick_start/pricing) |
-| DeepSeek | deepseek-v4-pro | USD 0.435 | USD 0.003625 | USD 0.87 | [pricing](https://api-docs.deepseek.com/quick_start/pricing) |
-| 阶跃 | step-3.7-flash | 1.35 | 0.27 | 8.1 | [pricing](https://stepfun.mintlify.app/zh/guides/pricing/details) |
-| 阶跃 | step-3.5-flash | 0.7 | 0.14 | 2.1 | [pricing](https://stepfun.mintlify.app/zh/guides/pricing/details) |
-
-关键生命周期：腾讯旧混元 API 正迁移至 TokenHub、停止新购；DeepSeek 的旧 `deepseek-chat` 和 `deepseek-reasoner` 将于 2026-07-24 15:59 UTC 退役。Kimi Batch 仅对指定 K2 系列公开为实时价 60%；阿里支持 Batch 的模型为实时价 50%；未公开静态 Batch 价均没有写进计算器。
+- Google 公布 Gemini 4 Argon 与 Carbon 自 2026-12-01 起的费率。按对应接入路由和服务档位选择目录项，使用 `--as-of` 查看指定账单日期。[Developer API](https://aistudio.google.com/docs/pricing) · [Vertex AI](https://cloud.google.com/model-garden/pricing)
+- OpenAI 的 GPT-5.6 Sol 直连促销截至 2026-11-30。后续公开直连费率待核验。[OpenAI API pricing](https://developers.openai.com/api/docs/pricing)
+- 判断分档时按单次请求的输入或提示长度选 SKU，再把同一档位的用量加总。跨时段任务按段分别算。支持的模式由对应目录项列出。[覆盖审计](coverage-audit.md)
