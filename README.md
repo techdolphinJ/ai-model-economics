@@ -31,7 +31,7 @@ A cross-vendor reference for AI model economics — pricing, regional availabili
 
 You're about to build something on an LLM, and someone asks: *how much will this actually cost to run?* You open a pricing page. It looks like a table. It isn't.
 
-**cost-model** uses the **2026-11-30 (Asia/Taipei)** text snapshot, covering **22 vendors and 129 catalog SKUs**. It accounts for rate limits and retirement status and distinguishes token spend from full delivery cost.
+**cost-model** uses **2026-11-30 (Asia/Taipei)** snapshots for text pricing, regional availability, infrastructure, and Volcengine video and multimodal pricing. The text catalog covers **22 vendors and 129 SKUs**. The calculators account for rate limits and retirement status and distinguish token spend from full delivery cost.
 
 It doesn't just look up prices. It knows which prices you're not allowed to compare.
 
@@ -62,12 +62,12 @@ At eight hours a day across 250 business days, the average workload requires 100
 
 ## Demo 2 — video pricing
 
-This example estimates a batch of 200 clips with Seedance 2.0 mini, at 720p, five seconds each, without input video. The official unit price and example were checked on 2026-11-30. The bundled video calculator displays its July archive date. [Ark video pricing](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
+This example estimates a batch of 200 clips with Seedance 2.0 mini, at 720p, five seconds each, without input video. It uses the official unit price from the 2026-11-30 snapshot. [Ark video pricing](https://ark.volcengine.com/region:cn-beijing/docs/model-pricing)
 
 ```
 Cost: 200 clips × 720p / 5.0s → **496.80 CNY**
 
-Pricing basis: compute cost | snapshot 2026-07-20 (historical example)
+Pricing basis: compute cost | snapshot 2026-11-30 (0 days old)
 
 Unit price breakdown
 | Item | Value |
@@ -150,7 +150,7 @@ The agent reads the references, runs the numbers, and — this is the point — 
 | **China models** | Alibaba · Baidu · Tencent · Zhipu · MiniMax · Moonshot Kimi · DeepSeek · StepFun · SenseTime · Volcengine Ark |
 | **Cloud-routed** | AWS Bedrock · Azure AI Foundry · Vertex AI *(kept separate — never interchangeable with direct)* |
 | **Open-source gateways** | Groq · Together *(priced by route, never backfilled to origin vendor)* |
-| **Infrastructure** | AWS Capacity Blocks · Azure VM · GCP GPU · Alibaba PTU |
+| **Infrastructure** | AWS Capacity Blocks · Azure VM · GCP GPU · Alibaba PTU · Baidu compute units · Huawei pending price |
 | **Multimodal** | Volcengine full stack — text / video / image / 3D / agent / KB / rate limits |
 | **Regional availability** | 22 vendors, with separate records for account access and service deployment |
 | **Current-price annotations** | Official before-and-after rates and effective dates for 33 events across 10 reviewed vendors |

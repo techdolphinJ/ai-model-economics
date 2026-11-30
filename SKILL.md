@@ -151,11 +151,11 @@ Express the difference between a lower-priced and higher-priced tier as a multip
 
 | Snapshot | File | Snapshot date | Coverage |
 |---|---|---|---|
-| Volcengine Ark | `references/volcengine.md` | 2026-07-20 archive | Video, multimodal and historical rates. Current Ark text rates live in the text catalog. |
+| Volcengine Ark | `references/volcengine.md` | 2026-11-30 (Asia/Taipei) | Seedance 2.5 and 2.0 video pricing, published quotas and lifecycle, image, 3D, and ancillary fees. Ark text prices are in the text catalog. |
 | Multi-vendor text API | `references/model_prices.json` and `references/multivendor-text-api.md` | 2026-11-30 (Asia/Taipei) | 22 vendors and 129 text SKU records, with official rates, currency, conditions and lifecycle |
-| Cloud infrastructure and throughput | `references/infrastructure_prices.json` | See item dates | AWS Capacity Blocks, Azure and GCP GPU rates, Alibaba PTU, Baidu compute units and Huawei null entries |
+| Cloud infrastructure and throughput | `references/infrastructure_prices.json` | 2026-11-30 (Asia/Taipei) | AWS Capacity Blocks, Azure and GCP GPU rates, Alibaba PTU, Baidu compute units and Huawei null entries |
 | Coverage audit | `references/coverage-audit.md` | 2026-11-30 | Coverage, deliberate nulls, and rules for comparing routes and purchase models |
-| Regional availability | `references/regional_availability.json` | 2026-07-27 | 22 existing suppliers; account access and service deployment recorded separately; missing official sources remain explicit |
+| Regional availability | `references/regional_availability.json` | 2026-11-30 (Asia/Taipei) | 22 suppliers with separate records for account access, service deployment, and platform partitions where officially documented |
 | Price-change annotations | `references/pricing_history.json` | 2026-11-30 | 33 dated price-change events with official before-and-after amounts |
 
 The machine-readable source of truth is `references/model_prices.json`. It separates currency, route, region, and service tier. An omitted static price is `null`; do not replace it with a direct price, historical price, or discount ratio.

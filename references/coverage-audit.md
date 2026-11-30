@@ -1,15 +1,15 @@
 # Cost-model 覆盖审计与更新规则
 
-文本快照访问日为 **2026-11-30（Asia/Taipei）**，失效提示阈值为 90 天。上次机器目录有 21 个供应商和 54 条文本 SKU。旧文档的 22 个供应商包含当时仅在其他参考文件中的火山方舟。
+文本价格、区域可用性、基础设施及方舟多模态的统一快照访问日为 **2026-11-30（Asia/Taipei）**，失效提示阈值为 90 天。
 
 ## 覆盖
 
 | 计费面 | 数据及工具 | 本轮覆盖 |
 |---|---|---|
 | 按量文本 token | [目录](model_prices.json) · [估价](../scripts/model_cost.py) | **22 个供应商、129 条 SKU**。其中 104 条在 2026-11-30 至少有一种服务档的完整输入与输出价格，25 条为待核验或退役记录。火山方舟有公开文本价入库。 |
-| GPU、实例及预留吞吐 | [目录](infrastructure_prices.json) · [估价](../scripts/infrastructure_cost.py) | 核验后的条目标有独立访问日。其余条目沿用原有快照日期。 |
-| 方舟多模态、Agent 与 RAG | [归档](volcengine.md) · [视频估价](../scripts/video_cost.py) | 本轮核验了文本目录中的方舟款型。视频与其他多模态数值继续按各自归档日期阅读。 |
-| 区域可用性 | [目录](regional_availability.json) · [验证](../scripts/regional_availability.py) | 22 个供应商。账户来源国家与云服务部署区域分别记录。快照日期为 2026-07-27。 |
+| GPU、实例及预留吞吐 | [目录](infrastructure_prices.json) · [估价](../scripts/infrastructure_cost.py) | 2026-11-30。逐项核验 AWS Capacity Blocks、Azure Linux PAYG、Google Cloud GPU、阿里云吞吐预留和百度算力单元。华为推理单元公开价格待核验。 |
+| 方舟多模态、Agent 与 RAG | [快照](volcengine.md) · [视频估价](../scripts/video_cost.py) | 2026-11-30。覆盖 Seedance 2.5 和 2.0 的在线费率、规格、限流及官方示例，以及定价页公开的图片、3D、Agent 和知识库费率。已关停的视频型号保留空价。 |
+| 区域可用性 | [目录](regional_availability.json) · [验证](../scripts/regional_availability.py) | 2026-11-30。覆盖 22 个供应商，分别记录账户来源国、服务部署区和平台分区。缺少可核验官方证据的条目列为待核验。 |
 | 已生效及已宣布的调价 | [调价附注](pricing_history.json) · [查询](../scripts/pricing_history.py) | 记录有官方生效日、准确调整前后价格、标题、URL 与访问日的事件。 |
 
 ## 有意保留的空值和适用范围
@@ -31,3 +31,4 @@
 4. 文本目录以源页访问日期为快照。已公布的后续价格由 `scheduled_prices` 按账单日期选择。调价历史用于溯源，计算器只读取文本价格目录。
 5. `preview`、`deprecated`、`temporary-price`、`retired` 和 `legacy-route` 均需明确说明生命周期。长期方案选用已核验的常规在架 SKU。
 6. 地域结论来自适用的官方文档或服务条款。账户可接入的国家清单与云服务部署区域各自核验。
+7. 辅助目录、方舟快照与视频工具使用同一快照日期。CI 运行五个 Python 工具并核对快照日期。
