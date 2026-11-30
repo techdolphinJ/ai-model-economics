@@ -1,6 +1,6 @@
 ---
 name: cost-model
-description: Calculate the cost of AI model calls and agent operations. Use this skill whenever a request involves cost, pricing, budget, model choice, token rates, rate limits or concurrency, text-to-video or image-to-video pricing, batch discounts, regional availability, price-history changes, or the AI-compute portion of a customer quote. It covers the costing method, scope rules, quote-staleness checks, 54 text API and gateway SKUs, regional availability, official price-history annotations for current-price SKUs, and public GPU, instance, and reserved-throughput snapshots.
+description: Calculate the cost of AI model calls and agent operations. Use this skill whenever a request involves cost, pricing, budget, model choice, token rates, rate limits or concurrency, text-to-video or image-to-video pricing, batch discounts, regional availability, price-history changes, or the AI-compute portion of a customer quote. It covers the costing method, scope rules, quote-staleness checks, 129 text API and gateway SKUs across 22 vendors, regional availability, official price-history annotations for current-price SKUs, and public GPU, instance, and reserved-throughput snapshots.
 ---
 
 # AI Model Economics
@@ -44,7 +44,7 @@ Default to compute cost, **but explicitly list what is excluded**. In production
 
 Account for input price, output price, cache-hit price, and **tier conditions**.
 
-Tier conditions are easy to miss. The same model can be priced by context length, target output length, or output resolution. Determine the applicable tier before selecting a price.
+Tier conditions are easy to miss. The same model can be priced by context length, target output length, or output resolution. Select the tier using each request’s prompt length, then aggregate only requests in that tier.
 
 Estimated output tokens must include intermediate reasoning and discarded drafts, not only final deliverable text. Reasoning tokens can be billable.
 
@@ -104,7 +104,7 @@ Query and validate price-history annotations with:
 ```bash
 python3 scripts/pricing_history.py --list
 python3 scripts/pricing_history.py --vendor 'Moonshot AI'
-python3 scripts/pricing_history.py --sku qwen-max
+python3 scripts/pricing_history.py --sku gemini-4-carbon
 python3 scripts/pricing_history.py --validate
 ```
 
@@ -151,12 +151,12 @@ Express the difference between a lower-priced and higher-priced tier as a multip
 
 | Snapshot | File | Snapshot date | Coverage |
 |---|---|---|---|
-| Volcengine Ark | `references/volcengine.md` | 2026-07-20 | Text / video / image / 3D / vector / fine-tuning / agent / tool / knowledge base / rate limits / retirement list |
-| Multi-vendor text API | `references/multivendor-text-api.md` | 2026-07-21 | 22 vendors and cloud routes; 54 public usage-priced text SKUs; price / cache / batch / request fees / rate limits / lifecycle |
-| Cloud infrastructure and throughput | `references/infrastructure_prices.json` | 2026-07-21 | AWS, Azure, and GCP GPUs; Alibaba PTU; Baidu compute units; Huawei public-price null boundaries |
-| Coverage audit | `references/coverage-audit.md` | 2026-07-21 | Coverage list, known nulls, and no-mixing rules across routes and purchase models |
+| Volcengine Ark | `references/volcengine.md` | 2026-07-20 archive | Video, multimodal and historical rates. Current Ark text rates live in the text catalog. |
+| Multi-vendor text API | `references/model_prices.json` and `references/multivendor-text-api.md` | 2026-11-30 (Asia/Taipei) | 22 vendors and 129 text SKU records, with official rates, currency, conditions and lifecycle |
+| Cloud infrastructure and throughput | `references/infrastructure_prices.json` | See item dates | AWS Capacity Blocks, Azure and GCP GPU rates, Alibaba PTU, Baidu compute units and Huawei null entries |
+| Coverage audit | `references/coverage-audit.md` | 2026-11-30 | Coverage, deliberate nulls, and rules for comparing routes and purchase models |
 | Regional availability | `references/regional_availability.json` | 2026-07-27 | 22 existing suppliers; account access and service deployment recorded separately; missing official sources remain explicit |
-| Current-price history annotations | `references/pricing_history.json` | 2026-07-27 | 19 official SKU price-change events; annotations only for current prices with traceable history; no annotation does not reduce current-price coverage |
+| Price-change annotations | `references/pricing_history.json` | 2026-11-30 | 33 dated price-change events with official before-and-after amounts |
 
 The machine-readable source of truth is `references/model_prices.json`. It separates currency, route, region, and service tier. An omitted static price is `null`; do not replace it with a direct price, historical price, or discount ratio.
 
@@ -166,7 +166,7 @@ When adding a vendor, follow the structure of `references/volcengine.md`. Its he
 
 `scripts/video_cost.py` — Volcengine video-generation cost calculator. Applies the official token formula and reports rate-limit checks and SKU lifecycle status.
 
-`scripts/model_cost.py` — multi-vendor text-token cost calculator. It calculates input, cache-hit, and output only within the same currency, route, and service tier. If no public cache price exists, it refuses to estimate.
+`scripts/model_cost.py` — multi-vendor text-token cost calculator. Choose the route, context tier, and billing mode for each group of requests. Cache writes and storage are separate costs. Use `--as-of` for a specific billing date. OpenAI `fast` and `priority` use identical rates.
 
 `scripts/infrastructure_cost.py` — GPU, instance, reserved-throughput, and compute-unit calculator. It clearly marks whether a price covers the complete instance cost; an incomplete GPU-only item is not a total cost.
 
@@ -178,7 +178,8 @@ When adding a vendor, follow the structure of `references/volcengine.md`. Its he
 python3 scripts/model_cost.py --list
 python3 scripts/model_cost.py --model 'OpenAI/Direct API/gpt-5.6-terra' --input-tokens 1000000 --cached-input-tokens 400000 --output-tokens 200000 --mode batch
 python3 scripts/model_cost.py --model 'Tencent Cloud/TokenHub/hy3' --input-tokens 1000000 --cached-input-tokens 500000 --output-tokens 250000
-python3 scripts/model_cost.py --model 'Perplexity/Sonar/sonar (low search context)' --input-tokens 1000000 --output-tokens 200000 --requests 1000
+python3 scripts/model_cost.py --model 'DeepSeek/Direct API/deepseek-flash' --mode off-peak --input-tokens 1000000 --output-tokens 200000
+python3 scripts/model_cost.py --model 'Google/Gemini Developer API/gemini-4-carbon' --as-of 2026-12-01 --input-tokens 1000000 --output-tokens 200000
 python3 scripts/infrastructure_cost.py --sku 'p5.4xlarge' --units 24
 python3 scripts/regional_availability.py --list
 python3 scripts/regional_availability.py --vendor OpenAI
@@ -186,7 +187,7 @@ python3 scripts/regional_availability.py --country CN
 python3 scripts/regional_availability.py --validate
 python3 scripts/pricing_history.py --list
 python3 scripts/pricing_history.py --vendor 'Moonshot AI'
-python3 scripts/pricing_history.py --sku qwen-max
+python3 scripts/pricing_history.py --sku gemini-4-carbon
 python3 scripts/pricing_history.py --validate
 ```
 

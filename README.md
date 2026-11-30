@@ -21,7 +21,9 @@ python3 scripts/model_cost.py --list
 python3 scripts/model_cost.py --model 'OpenAI/Direct API/gpt-5.6-terra' --input-tokens 1000000 --output-tokens 100000
 ```
 
-Example output: `Cost: 4.000000 USD`.
+The short-context example totals 1 million input tokens across requests of up to 272K input tokens each. The calculator returns `Cost: 3.200000 USD`.
+
+Choose the SKU for each request's context tier, then sum usage for requests in that tier. Select `--mode peak` or `--mode off-peak` for time-based pricing. OpenAI accepts both `--mode fast` and the legacy `--mode priority` for the same rates. `--as-of YYYY-MM-DD` selects published dated rates, including the December 1 Gemini change.
 
 A cross-vendor reference for AI model economics — pricing, regional availability, and price history, with every number bound to an official source. Built for Claude Code, Codex, and any agent that reads `SKILL.md`.
 
@@ -29,7 +31,7 @@ A cross-vendor reference for AI model economics — pricing, regional availabili
 
 You're about to build something on an LLM, and someone asks: *how much will this actually cost to run?* You open a pricing page. It looks like a table. It isn't.
 
-**cost-model** answers that question properly — across **22 vendors and 54 billing SKUs** — and catches the three things that make every naive estimate wrong: forgetting rate limits, quoting compute cost as project cost, and pricing a model that's about to be retired.
+**cost-model** uses the **2026-11-30 (Asia/Taipei)** text snapshot, covering **22 vendors and 129 catalog SKUs**. It accounts for rate limits and retirement status and distinguishes token spend from full delivery cost.
 
 It doesn't just look up prices. It knows which prices you're not allowed to compare.
 
@@ -39,39 +41,28 @@ For current-price SKUs with qualifying official evidence, it also keeps a separa
 
 ## Demo 1 — annual text workload
 
-A support-automation system running 12M tickets a year on Claude — what does it actually cost, and can the rate limits even handle it?
+A support workflow makes one Claude Sonnet 5.5 call per ticket. For 12 million tickets a year at 2,000 input and 500 output tokens per call, use the annual token totals.
 
-Ask your agent *"We process 12 million support tickets a year. Each call uses 2,000 input tokens and 500 output tokens on Claude Sonnet 4.6. We run eight hours a day across 250 business days. What is the annual compute cost, and will the Scale-tier rate limit handle it?"* It runs the calculator for the token totals, then checks the SKU's public rate-limit record:
+```bash
+python3 scripts/model_cost.py --model 'Anthropic/Direct API/claude-sonnet-5-5' \
+  --input-tokens 24000000000 --output-tokens 6000000000
+```
 
 ```
-Cost: 162000.000000 USD
-Pricing basis: Anthropic/Direct API/Claude Sonnet 4.6 | standard | snapshot 2026-07-21 (historical example)
+Cost: 108000.000000 USD
+Pricing basis: Anthropic/Direct API/claude-sonnet-5-5 | standard | snapshot 2026-11-30
 | Item | Usage | Unit price | Subtotal |
 |---|---:|---:|---:|
-| Uncached input | 24,000,000,000 tokens | 3 USD/1M tokens | 72000.000000 USD |
-| Cached input | 0 tokens | 0.3 USD/1M tokens | 0.000000 USD |
-| Output | 6,000,000,000 tokens | 15 USD/1M tokens | 90000.000000 USD |
-
-Source: https://platform.claude.com/docs/en/about-claude/pricing
-
-Rate limit check (public Scale tier)
-Required: 100 RPM | 200K input TPM | 50K output TPM
-Published maximum: 1,000 RPM | 2M input TPM | 400K output TPM
-Result: within the published Scale-tier limits. Actual organization limits may differ.
-
-SKU status
-Claude Sonnet 4.6 current
-
-NOT included
-- Prompt-cache write charges (no cached input was assumed)
-- Evaluation, human review, escalation handling, integration, compliance, and any rework
+| Uncached input | 24,000,000,000 tokens | 2 USD/1M tokens | 48000.000000 USD |
+| Cached input | 0 tokens | 0.1 USD/1M tokens | 0.000000 USD |
+| Output | 6,000,000,000 tokens | 10 USD/1M tokens | 60000.000000 USD |
 ```
 
-The $162,000 is compute cost, not the operating cost of a support workflow. The dated snapshot and lifecycle check stay in the answer, because an annual budget becomes misleading the moment either expires.
+At eight hours a day across 250 business days, the average workload requires 100 RPM, 200K input TPM and 50K output TPM. Check peak demand against the organization's model limits. The estimate covers input and output tokens. Cache writes, tool use, and support operations have separate costs. [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing) · [Rate limits](https://platform.claude.com/docs/en/api/rate-limits)
 
 ## Demo 2 — video pricing
 
-The same tool also handles a token-priced video workload. Ask your agent *"200 short videos a month, 720p, on Volcengine — what's the yearly cost?"* and it runs:
+This example estimates a batch of 200 clips with Seedance 2.0 mini, at 720p, five seconds each, without input video. The official unit price and example were checked on 2026-11-30. The bundled video calculator displays its July archive date. [Ark video pricing](https://docs.volcengine.com/docs/ark/model-pricing?lang=zh)
 
 ```
 Cost: 200 clips × 720p / 5.0s → **496.80 CNY**
@@ -89,19 +80,9 @@ Unit price breakdown
 | Per clip | 2.48 CNY |
 | × 200 clips | **496.80 CNY** |
 
-Rate limit (personal account)
-Max RPM 180 | concurrency 3
-Estimated at 1 minute per clip: theoretical ceiling ≈ 180 clips/hour
-
-SKU status
-seedance-2.0-mini active
-
-NOT included
-- Creative and scripting, review and reshoots, compliance, subtitles, and localization
-- Failed generations are not billed; successful retry attempts are billed per clip
 ```
 
-Both examples check whether the volume can actually run, distinguish compute from delivery cost, and confirm that the selected SKU is not being sunset. That's the difference between a price and an estimate.
+Check the account's current quota before committing to a delivery schedule. [Ark model list](https://docs.volcengine.com/docs/ark/model-list?lang=zh)
 
 ## Key features
 
@@ -149,7 +130,7 @@ python3 scripts/regional_availability.py --country CN
 # Check this separately by SKU; it is not used in cost calculations.
 python3 scripts/pricing_history.py --list
 python3 scripts/pricing_history.py --vendor 'Moonshot AI'
-python3 scripts/pricing_history.py --sku qwen-max
+python3 scripts/pricing_history.py --sku gemini-4-carbon
 ```
 
 Or in conversation:
@@ -166,13 +147,13 @@ The agent reads the references, runs the numbers, and — this is the point — 
 | | |
 |---|---|
 | **Direct API** | OpenAI · Anthropic · Google Gemini · xAI · Mistral · Cohere |
-| **China models** | Alibaba · Baidu · Tencent · Zhipu · MiniMax · Moonshot Kimi · DeepSeek · StepFun |
+| **China models** | Alibaba · Baidu · Tencent · Zhipu · MiniMax · Moonshot Kimi · DeepSeek · StepFun · SenseTime · Volcengine Ark |
 | **Cloud-routed** | AWS Bedrock · Azure AI Foundry · Vertex AI *(kept separate — never interchangeable with direct)* |
 | **Open-source gateways** | Groq · Together *(priced by route, never backfilled to origin vendor)* |
 | **Infrastructure** | AWS Capacity Blocks · Azure VM · GCP GPU · Alibaba PTU |
 | **Multimodal** | Volcengine full stack — text / video / image / 3D / agent / KB / rate limits |
-| **Regional availability** | The same 22 vendors, with official country-access or deployment-region records kept separate; unsupported source coverage stays explicit |
-| **Current-price annotations** | Optional official price-change notes for 19 historical SKU events across eight reviewed suppliers; absence of a note does not reduce current-price coverage |
+| **Regional availability** | 22 vendors, with separate records for account access and service deployment |
+| **Current-price annotations** | Official before-and-after rates and effective dates for 33 events across 10 reviewed vendors |
 
 ## Under the hood
 
@@ -181,8 +162,8 @@ Progressive disclosure — `SKILL.md` is a concise method (~180 lines); prices l
 | File | What it holds |
 |---|---|
 | `SKILL.md` | The method: costing framework, three axes, staleness checks, output format |
-| `references/multivendor-text-api.md` | 22-vendor text API index + audit notes |
-| `references/model_prices.json` | 54 SKUs, machine-readable |
+| `references/multivendor-text-api.md` | 22-vendor official source index |
+| `references/model_prices.json` | 129 text SKU records, machine-readable |
 | `references/infrastructure_prices.json` | GPU / instance / reserved throughput |
 | `references/regional_availability.json` | Official regional-availability records, claim type, route scope, and source metadata |
 | `references/pricing_history.json` | Optional official price-change annotations for a current-price snapshot: SKU events, effective dates, before/after prices, and provenance |
