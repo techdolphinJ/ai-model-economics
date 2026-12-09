@@ -1,6 +1,6 @@
 ---
 name: cost-model
-description: Calculate the cost of AI model calls and agent operations. Use this skill whenever a request involves cost, pricing, budget, model choice, token rates, rate limits or concurrency, text-to-video or image-to-video pricing, batch discounts, regional availability, price-history changes, or the AI-compute portion of a customer quote. It covers the costing method, scope rules, quote-staleness checks, 129 text API and gateway SKUs across 22 vendors, regional availability, official price-history annotations for current-price SKUs, and public GPU, instance, and reserved-throughput snapshots.
+description: Calculate the cost of AI model calls and agent operations. Use this skill whenever a request involves cost, pricing, budget, model choice, token rates, rate limits or concurrency, text-to-video or image-to-video pricing, batch discounts, regional availability, price-history changes, or the AI-compute portion of a customer quote. It covers the costing method, scope rules, quote-staleness checks, 133 text API and gateway SKUs across 22 vendors, regional availability, official price-history annotations for current-price SKUs, and public GPU, instance, and reserved-throughput snapshots.
 ---
 
 # AI Model Economics
@@ -152,7 +152,7 @@ Express the difference between a lower-priced and higher-priced tier as a multip
 | Snapshot | File | Snapshot date | Coverage |
 |---|---|---|---|
 | Volcengine Ark | `references/volcengine.md` | 2026-11-30 (Asia/Taipei) | Seedance 2.5 and 2.0 video pricing, published quotas and lifecycle, image, 3D, and ancillary fees. Ark text prices are in the text catalog. |
-| Multi-vendor text API | `references/model_prices.json` and `references/multivendor-text-api.md` | 2026-11-30 (Asia/Taipei) | 22 vendors and 129 text SKU records, with official rates, currency, conditions and lifecycle |
+| Multi-vendor text API | `references/model_prices.json` and `references/multivendor-text-api.md` | 2026-11-30 baseline; 2026-12-09 add-on (Asia/Taipei) | 22 vendors and 133 text SKU records; added GLM-5.4, MiniMax-M4, qwen4-35b-a3b and step-5 |
 | Cloud infrastructure and throughput | `references/infrastructure_prices.json` | 2026-11-30 (Asia/Taipei) | AWS Capacity Blocks, Azure and GCP GPU rates, Alibaba PTU, Baidu compute units and Huawei null entries |
 | Coverage audit | `references/coverage-audit.md` | 2026-11-30 | Coverage, deliberate nulls, and rules for comparing routes and purchase models |
 | Regional availability | `references/regional_availability.json` | 2026-11-30 (Asia/Taipei) | 22 suppliers with separate records for account access, service deployment, and platform partitions where officially documented |
