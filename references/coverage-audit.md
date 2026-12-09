@@ -1,16 +1,18 @@
 # Cost-model 覆盖审计与更新规则
 
-文本价格、区域可用性、基础设施及方舟多模态的统一快照访问日为 **2026-11-30（Asia/Taipei）**，失效提示阈值为 90 天。
+文本价格、区域可用性、基础设施及方舟多模态的基线快照访问日为 **2026-11-30（Asia/Taipei）**，失效提示阈值为 90 天。
 
 ## 覆盖
 
 | 计费面 | 数据及工具 | 本轮覆盖 |
 |---|---|---|
-| 按量文本 token | [目录](model_prices.json) · [估价](../scripts/model_cost.py) | **22 个供应商、129 条 SKU**。其中 104 条在 2026-11-30 至少有一种服务档的完整输入与输出价格，25 条为待核验或退役记录。火山方舟有公开文本价入库。 |
+| 按量文本 token | [目录](model_prices.json) · [估价](../scripts/model_cost.py) | **22 个供应商、133 条 SKU**。2026-11-30 基线的 129 条保留，其中 104 条至少有一种完整输入与输出价格，25 条待核验或已退役。本轮新增 4 条有完整输入与输出价格的记录。火山方舟有公开文本价入库。 |
 | GPU、实例及预留吞吐 | [目录](infrastructure_prices.json) · [估价](../scripts/infrastructure_cost.py) | 2026-11-30。逐项核验 AWS Capacity Blocks、Azure Linux PAYG、Google Cloud GPU、阿里云吞吐预留和百度算力单元。华为推理单元公开价格待核验。 |
 | 方舟多模态、Agent 与 RAG | [快照](volcengine.md) · [视频估价](../scripts/video_cost.py) | 2026-11-30。覆盖 Seedance 2.5 和 2.0 的在线费率、规格、限流及官方示例，以及定价页公开的图片、3D、Agent 和知识库费率。已关停的视频型号保留空价。 |
 | 区域可用性 | [目录](regional_availability.json) · [验证](../scripts/regional_availability.py) | 2026-11-30。覆盖 22 个供应商，分别记录账户来源国、服务部署区和平台分区。缺少可核验官方证据的条目列为待核验。 |
 | 已生效及已宣布的调价 | [调价附注](pricing_history.json) · [查询](../scripts/pricing_history.py) | 记录有官方生效日、准确调整前后价格、标题、URL 与访问日的事件。 |
+
+**Added 2026-12-09：**按 J 提供的官方来源记录，新增 GLM-5.4、MiniMax-M4、qwen4-35b-a3b、step-5 的现有人民币路由；保留 Argon 历史费率并标注弃用。未独立重开源页，未重核其他条目的费用。
 
 ## 有意保留的空值和适用范围
 
