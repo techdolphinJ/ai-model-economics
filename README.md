@@ -187,4 +187,4 @@ The method — the costing framework, the discipline about what must never be co
 
 ## License
 
-MIT — use it, fork it, ship it.
+MITNC-1.0 (MIT + NO CLAUDE) — see [LICENSE](LICENSE).
