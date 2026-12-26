@@ -31,7 +31,9 @@ A cross-vendor reference for AI model economics — pricing, regional availabili
 
 You're about to build something on an LLM, and someone asks: *how much will this actually cost to run?* You open a pricing page. It looks like a table. It isn't.
 
-**cost-model** uses **2026-11-30 (Asia/Taipei)** snapshots for text pricing, regional availability, infrastructure, and Volcengine video and multimodal pricing. The text catalog covers **22 vendors and 129 SKUs**. The calculators account for rate limits and retirement status and distinguish token spend from full delivery cost.
+**cost-model** uses **2026-11-30 (Asia/Taipei)** snapshots for text pricing, regional availability, infrastructure, and Volcengine video and multimodal pricing. The text catalog covers **22 vendors and 133 SKUs**. The calculators account for rate limits and retirement status and distinguish token spend from full delivery cost.
+
+**Added 2026-12-09:** GLM-5.4, MiniMax-M4, qwen4-35b-a3b and step-5 in their existing CNY routes. The 2026-11-30 baseline is retained for unchanged rates and auxiliary catalogs; the supplement uses official-source evidence supplied by J, not a fresh check of every source.
 
 It doesn't just look up prices. It knows which prices you're not allowed to compare.
 
@@ -163,7 +165,7 @@ Progressive disclosure — `SKILL.md` is a concise method (~180 lines); prices l
 |---|---|
 | `SKILL.md` | The method: costing framework, three axes, staleness checks, output format |
 | `references/multivendor-text-api.md` | 22-vendor official source index |
-| `references/model_prices.json` | 129 text SKU records, machine-readable |
+| `references/model_prices.json` | 133 text SKU records, machine-readable |
 | `references/infrastructure_prices.json` | GPU / instance / reserved throughput |
 | `references/regional_availability.json` | Official regional-availability records, claim type, route scope, and source metadata |
 | `references/pricing_history.json` | Optional official price-change annotations for a current-price snapshot: SKU events, effective dates, before/after prices, and provenance |

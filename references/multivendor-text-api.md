@@ -1,6 +1,8 @@
 # 多厂商文本 API · 官方来源索引
 
-文本快照访问日为 **2026-11-30（Asia/Taipei）**，有效期检查为 90 天。[文本价格目录](model_prices.json)记录完整 SKU 键、币种、路由、档位、生效日期、费率及来源。运行 `python3 scripts/model_cost.py --list` 查看当前目录。
+文本基线快照访问日为 **2026-11-30（Asia/Taipei）**，有效期检查为 90 天。[文本价格目录](model_prices.json)记录完整 SKU 键、币种、路由、档位、生效日期、费率及来源。运行 `python3 scripts/model_cost.py --list` 查看当前目录。
+
+**2026-12-09 补录：**GLM-5.4、MiniMax-M4、qwen4-35b-a3b、step-5 的中国站人民币价，以及 Gemini 4 Argon 弃用说明；资料来自 J 提供的官方来源记录，本轮未独立重开。以下表格仍是基线源索引。
 
 ## 直连 API
 
